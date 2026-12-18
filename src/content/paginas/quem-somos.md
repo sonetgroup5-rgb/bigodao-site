@@ -14,7 +14,7 @@ relacionadas:
   - /cashback/
   - /jogo-responsavel/
   - /como-criar-conta/
-  - /blog/
+  - /blog/o-que-e-o-bigodao-bet/
 faq:
   - pergunta: "Quem é o Bigodão?"
     resposta: "O Bigodão é o mascote da marca: um brasileiro animado, de chapéu e bigodão, que representa o jeito descontraído e generoso da plataforma. Ele é inspirado naquele amigo que todo mundo tem, que entende de futebol, conta boas histórias e sempre divide o que ganha."
@@ -26,7 +26,7 @@ faq:
 
 ## De onde vem o Bigodão
 
-O Bigodão Bet nasceu de uma figura bem brasileira: o amigo de bigode farto e chapéu de palha que anima qualquer roda, palpita no jogo de domingo e, quando ganha, divide com a turma. Esse jeito virou a marca: descontraída, direta e generosa.
+O Bigodão Bet nasceu de uma figura bem brasileira: o amigo de bigode farto e chapéu de palha que anima qualquer roda, palpita no jogo de domingo e, quando ganha, divide com a turma. Esse jeito virou a marca: descontraída, direta e generosa. Para a visão completa da plataforma, leia [o que é o Bigodão Bet e como funciona](/blog/o-que-e-o-bigodao-bet/).
 
 ## O que a gente faz
 

@@ -54,4 +54,4 @@ O melhor momento para definir limites é antes da primeira aposta. No perfil voc
 
 ## Depois do cadastro
 
-Conheça as vantagens da conta: [cashback de até 50%](/cashback/) e mais de 4.000 [giros extras](/giros-extras/) por dia. Quer saber mais sobre a marca? Conheça [a história do Bigodão](/quem-somos/).
+Conheça as vantagens da conta: [cashback de até 50%](/cashback/) e mais de 4.000 [giros extras](/giros-extras/) por dia. Quer saber mais sobre a marca? Leia [o que é o Bigodão Bet e como funciona](/blog/o-que-e-o-bigodao-bet/) ou conheça [a história do Bigodão](/quem-somos/).
