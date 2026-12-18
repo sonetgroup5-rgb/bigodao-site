@@ -1,0 +1,29 @@
+---
+import site from '../data/site.json';
+import { temValor } from '../lib/site';
+const e = site.empresa;
+const a = site.atendimento;
+const linhas = [
+  ['Razão social', e.razaoSocial],
+  ['CNPJ', e.cnpj],
+  ['Autorização', temValor(e.portaria) ? `Portaria SPA/MF nº ${e.portaria}${temValor(e.dataPortaria) ? `, de ${e.dataPortaria}` : ''}` : ''],
+  ['Endereço', e.endereco],
+  ['E-mail de atendimento', a.email],
+  ['Horário de atendimento', a.horario],
+  ['Outros canais', a.outrosCanais],
+  ['Público', 'Exclusivo para maiores de 18 anos, com cadastro verificado por CPF'],
+].filter(([, v]) => temValor(v));
+---
+<table class="ficha">
+  <caption>Dados da {site.nome}</caption>
+  <tbody>
+    {linhas.map(([k, v]) => (
+      <tr><th scope="row">{k}</th><td>{k.startsWith('E-mail') ? <a href={`mailto:${v}`}>{v}</a> : v}</td></tr>
+    ))}
+  </tbody>
+</table>
+{temValor(e.portaria) && (
+  <p class="ficha-nota">
+    Confira a autorização na <a href="https://www.gov.br/pt-br/servicos/consultar-as-empresas-autorizadas-a-operar-apostas-de-quota-fixa" target="_blank" rel="noopener">lista oficial de empresas autorizadas</a> do governo federal.
+  </p>
+)}

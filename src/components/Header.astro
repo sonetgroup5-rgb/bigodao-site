@@ -1,0 +1,20 @@
+---
+import site from '../data/site.json';
+import { filtrarLinks, LOGO } from '../lib/site';
+const menu = await filtrarLinks(site.menu);
+const atual = Astro.url.pathname;
+---
+<header class="topo">
+  <nav class="topo-nav" aria-label="Menu principal">
+    <a href="/" class="topo-logo" aria-label={`${site.nome} — início`}>
+      <img src={LOGO} alt={site.nome} width="496" height="222" fetchpriority="high" decoding="async">
+    </a>
+    {menu.length > 0 && (
+      <ul class="topo-menu">
+        {menu.map((m) => (
+          <li><a href={m.link} aria-current={atual === m.link || (m.link !== '/' && atual.startsWith(m.link)) ? 'page' : undefined}>{m.texto}</a></li>
+        ))}
+      </ul>
+    )}
+  </nav>
+</header>

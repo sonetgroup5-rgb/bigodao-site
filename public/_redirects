@@ -1,0 +1,4 @@
+# Redirecionamentos (Cloudflare Pages). Formato: origem destino código
+# /cadastro/ é o link para usar em campanhas: troque o destino aqui e todas as campanhas mudam juntas.
+/cadastro   https://bigodao.net/casino/desktop 302
+/cadastro/  https://bigodao.net/casino/desktop 302

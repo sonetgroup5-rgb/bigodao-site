@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import DadosEmpresa from '../components/DadosEmpresa.astro';
+import Relacionadas from '../components/Relacionadas.astro';
+import site from '../data/site.json';
+import { paginasPublicadas, dataBR, dataISO } from '../lib/site';
+
+export async function getStaticPaths() {
+  const pags = await paginasPublicadas();
+  return pags.map((p) => ({ params: { slug: p.data.slug }, props: { pagina: p } }));
+}
+const { pagina } = Astro.props;
+const d = pagina.data;
+const { Content } = await render(pagina);
+const caminho = `/${d.slug}/`;
+const cta = d.cta?.texto && d.cta?.link ? { texto: d.cta.texto, link: d.cta.link } : site.ctaPadrao;
+---
+<Base
+  titulo={d.titulo}
+  descricao={d.descricao}
+  caminho={caminho}
+  tipo={d.tipo === 'sobre' ? 'AboutPage' : 'WebPage'}
+  dataPublicacao={d.dataPublicacao}
+  dataAtualizacao={d.dataAtualizacao}
+  breadcrumb={[{ nome: site.nome, caminho: '/' }, { nome: d.nomeCurto, caminho }]}
+  faq={d.faq}
+>
+  <main class="conteudo">
+    <nav class="breadcrumb" aria-label="Você está em">
+      <a href="/">{site.nome}</a> <span aria-hidden="true">›</span> <span>{d.nomeCurto}</span>
+    </nav>
+    <article class="prosa">
+      <h1>{d.h1}</h1>
+      {d.intro && <p class="lead">{d.intro}</p>}
+      <p class="atualizado">Atualizado em <time datetime={dataISO(d.dataAtualizacao)}>{dataBR(d.dataAtualizacao)}</time></p>
+      {d.mostrarDadosEmpresa && <DadosEmpresa />}
+      <Content />
+      <p><a class="btn btn-primary hv-1 botao-cta" href={cta.link}>{cta.texto}</a></p>
+    </article>
+    <Faq itens={d.faq} />
+    <Relacionadas links={d.relacionadas} atual={caminho} />
+  </main>
+</Base>

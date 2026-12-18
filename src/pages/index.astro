@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Header from '../components/Header.astro';
+import home from '../data/home.json';
+import { caminhosExistentes, normalizar } from '../lib/site';
+
+const { seo, hero, ctas, marca, comoFunciona, modalidades, quemSomos, ofertas, comoComecar, jogoResponsavel, faq } = home;
+const existe = await caminhosExistentes();
+/** Devolve o link só se a página existir (rascunho ou página apagada = sem link). */
+const link = (l?: string) => { const n = normalizar(l ?? ''); return n && existe.has(n) ? n : ''; };
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base titulo={seo.titulo} descricao={seo.descricao} caminho="/" dataPublicacao={seo.dataPublicacao} dataAtualizacao={seo.dataAtualizacao} faq={faq} headerNaPagina>
+  <main>
+    <div class="hero">
+      <Header />
+      <section class="hero-conteudo">
+        <h1>{hero.titulo}</h1>
+        {hero.subtitulo && <p class="hero-sub">{hero.subtitulo}</p>}
+        <div class="hero-acoes">
+          <a class="btn btn-primary hv-1 botao-cta botao-grande" href={ctas.hero.link}>{ctas.hero.texto}</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <section id="marca" class="secao grade-2">
+      <div class="coluna gap-20">
+        <span class="rotulo">{marca.rotulo}</span>
+        <h2 class="titulo-xl">{marca.titulo}</h2>
+        {marca.paragrafos.map((p) => <p class="texto limite-52">{p}</p>)}
+      </div>
+      <div class="coluna">
+        <span class="rotulo rotulo-neutro">{comoFunciona.rotulo}</span>
+        <ol class="passos">
+          {comoFunciona.passos.map((p, i) => (
+            <li>
+              <span class="num">{num(i)}</span>
+              <strong>{link(p.link) ? <a href={link(p.link)} class="link-passo">{p.titulo}</a> : p.titulo}</strong>
+              <span></span>
+              <span class="passo-texto">{p.texto}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="nota">{comoFunciona.nota}</p>
+      </div>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <section id="produtos" class="secao">
+      <div class="coluna">
+        <span class="rotulo rotulo-claro-400">{modalidades.rotulo}</span>
+        <h2 class="titulo-l sem-limite">{modalidades.titulo}</h2>
+        <p class="texto sem-limite">{modalidades.intro}</p>
+      </div>
+      <div class="cartoes">
+        {modalidades.itens.map((m, i) => (
+          <article class="cartao">
+            <span class="num">{num(i)}</span>
+            <h3>{link(m.link) ? <a href={link(m.link)} class="cartao-link">{m.titulo}</a> : m.titulo}</h3>
+            <p>{m.texto}</p>
+            {link(m.link) && <span class="cartao-mais" aria-hidden="true">Saiba mais →</span>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="quem-somos" class="bloco-claro">
+      <img src="/assets/logo-silhueta.webp" alt="" aria-hidden="true" width="496" height="222" loading="lazy" decoding="async" class="marca-dagua">
+      <div class="secao grade-2 grade-320">
+        <div class="coluna">
+          <span class="rotulo-claro"><span></span>{quemSomos.rotulo}</span>
+          <h2 class="titulo-l limite-16">{quemSomos.titulo} <span class="verde-escuro">{quemSomos.tituloDestaque}</span></h2>
+          <p class="texto-claro limite-40">{quemSomos.intro}</p>
+          <figure class="figura-retrato">
+            <img src={quemSomos.imagem} alt={quemSomos.imagemAlt} width="1000" height="1250" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="coluna gap-20">
+          {quemSomos.paragrafos.map((p) => <p class="texto-claro">{p}</p>)}
+          <div class="pilares">
+            {quemSomos.pilares.map((p) => <div><h3>{p.titulo}</h3><p>{p.texto}</p></div>)}
+          </div>
+          {link('/quem-somos/') && <p><a class="link-escuro" href="/quem-somos/">{quemSomos.linkTexto}</a></p>}
+        </div>
+      </div>
+    </section>
+
+    <section id="ofertas" class="bloco-ofertas">
+      <div class="secao grade-2 alinhado ofertas-grade">
+        <div class="coluna destaque-cashback">
+          <span class="rotulo rotulo-claro-400">{ofertas.rotulo}</span>
+          <span class="cashback-pre">{ofertas.pre}</span>
+          <span class="cashback-num">{ofertas.valor}</span>
+          <p class="texto limite-36 texto-neutro">{ofertas.texto}</p>
+          <a class="btn btn-primary hv-1 botao-cta" href={ctas.ofertas.link}>{ctas.ofertas.texto}</a>
+        </div>
+        <div class="coluna promocoes">
+          <span class="rotulo rotulo-neutro">{ofertas.promocoesRotulo}</span>
+          {ofertas.promocoes.map((p) => (
+            <div class="promo">
+              <span class="promo-nome">{link(p.link) ? <a href={link(p.link)}>{p.nome}</a> : p.nome}</span>
+              <span class="promo-valor">{p.valor}</span>
+              <span class="promo-texto">{p.texto}</span>
+            </div>
+          ))}
+          <p class="nota-pequena">{ofertas.nota}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-comecar" class="secao grade-2 grade-320">
+      <div class="coluna">
+        <span class="rotulo rotulo-claro-400">{comoComecar.rotulo}</span>
+        <h2 class="titulo-l">{comoComecar.titulo}</h2>
+        <p class="texto">{comoComecar.texto}{link('/como-criar-conta/') && <> <a href="/como-criar-conta/">Veja o passo a passo completo</a>.</>}</p>
+        <h3 class="subtitulo">{comoComecar.subtitulo}</h3>
+        <p class="texto">{comoComecar.textoPix}{link('/pix/') && <> <a href="/pix/">Entenda o Pix no Bigodão Bet</a>.</>}</p>
+        <a class="btn btn-primary hv-1 botao-cta" href={ctas.comoComecar.link}>{ctas.comoComecar.texto}</a>
+      </div>
+      <ol class="passos">
+        {comoComecar.passos.map((p, i) => (
+          <li><span class="num">{num(i)}</span><h3>{p.titulo}</h3><span></span><p>{p.texto}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <section id="jogo-responsavel" class="secao grade-2 alinhado jr-grade">
+      <div class="coluna">
+        <span class="rotulo rotulo-claro-400">{jogoResponsavel.rotulo}</span>
+        <h2 class="titulo-l">{jogoResponsavel.titulo}</h2>
+        {jogoResponsavel.paragrafos.map((p) => <p class="texto">{p}</p>)}
+        {link('/jogo-responsavel/') && <p class="texto"><a href="/jogo-responsavel/">Conheça as ferramentas de controle →</a></p>}
+      </div>
+      <figure class="figura-paisagem">
+        <img src={jogoResponsavel.imagem} alt={jogoResponsavel.imagemAlt} width="1024" height="768" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <div class="divisor" aria-hidden="true"><div></div></div>
+
+    <Faq itens={faq} titulo={home.faqTitulo} rotulo={home.faqRotulo} />
+  </main>
+</Base>

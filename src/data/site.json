@@ -1,0 +1,66 @@
+{
+  "nome": "Bigodão Bet",
+  "nomesAlternativos": [
+    "Bigodão",
+    "Bigodao Bet",
+    "Bigodão Apostas"
+  ],
+  "url": "https://bigodao.fyi",
+  "descricao": "Casa de apostas brasileira com apostas esportivas, e-sports, cassino online e cassino ao vivo, cashback de até 50% e depósitos e saques via Pix vinculados ao CPF.",
+  "ctaPadrao": {
+    "texto": "Começar agora",
+    "link": "https://bigodao.net/casino/desktop"
+  },
+  "empresa": {
+    "razaoSocial": "",
+    "cnpj": "",
+    "endereco": "",
+    "portaria": "",
+    "dataPortaria": ""
+  },
+  "atendimento": {
+    "email": "",
+    "horario": "Todos os dias",
+    "outrosCanais": "Chat em português dentro da plataforma"
+  },
+  "redesSociais": [],
+  "menu": [
+    { "texto": "Quem somos", "link": "/quem-somos/" },
+    { "texto": "Cashback", "link": "/cashback/" },
+    { "texto": "Apostas esportivas", "link": "/apostas-esportivas/" },
+    { "texto": "Cassino", "link": "/cassino/" },
+    { "texto": "Pix", "link": "/pix/" },
+    { "texto": "Blog", "link": "/blog/" }
+  ],
+  "rodape": [
+    {
+      "titulo": "Jogue",
+      "links": [
+        { "texto": "Apostas esportivas", "link": "/apostas-esportivas/" },
+        { "texto": "E-sports", "link": "/e-sports/" },
+        { "texto": "Cassino online", "link": "/cassino/" },
+        { "texto": "Cassino ao vivo", "link": "/cassino-ao-vivo/" },
+        { "texto": "Aviator", "link": "/aviator/" }
+      ]
+    },
+    {
+      "titulo": "Vantagens",
+      "links": [
+        { "texto": "Cashback de até 50%", "link": "/cashback/" },
+        { "texto": "Giros extras", "link": "/giros-extras/" },
+        { "texto": "Depósito e saque via Pix", "link": "/pix/" },
+        { "texto": "Como criar sua conta", "link": "/como-criar-conta/" }
+      ]
+    },
+    {
+      "titulo": "Institucional",
+      "links": [
+        { "texto": "Quem somos", "link": "/quem-somos/" },
+        { "texto": "Blog", "link": "/blog/" },
+        { "texto": "Jogo responsável", "link": "/jogo-responsavel/" },
+        { "texto": "Termos de uso", "link": "/termos-de-uso/" },
+        { "texto": "Política de privacidade", "link": "/privacidade/" }
+      ]
+    }
+  ]
+}

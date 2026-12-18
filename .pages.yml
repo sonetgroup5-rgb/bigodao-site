@@ -1,0 +1,404 @@
+# Painel de edição (Pages CMS) — https://app.pagescms.org
+# Este arquivo só define o que aparece no painel. Não muda como o site é gerado.
+
+media:
+  input: public/assets
+  output: /assets
+
+content:
+  # ───────────── Páginas (Quem somos, Cashback, Pix...) ─────────────
+  - name: paginas
+    label: Páginas
+    type: collection
+    path: src/content/paginas
+    filename: "{fields.slug}.md"
+    view:
+      fields: [nomeCurto, rascunho, dataAtualizacao]
+      primary: nomeCurto
+    fields:
+      - name: nomeCurto
+        label: Nome curto
+        type: string
+        required: true
+        description: "Aparece no menu, no breadcrumb e na lista do painel. Ex.: Cashback"
+      - name: slug
+        label: Endereço (slug)
+        type: string
+        required: true
+        description: "Só letras minúsculas, números e hífen. Ex.: cashback vira bigodao.fyi/cashback/. Não mude depois de publicado."
+      - name: rascunho
+        label: Rascunho (não publicar)
+        type: boolean
+        default: true
+        description: "Marcado = a página NÃO vai ao ar. Desmarque para publicar."
+      - name: titulo
+        label: Title (SEO)
+        type: string
+        required: true
+        description: "Título que aparece no Google. Até 60 caracteres, com a palavra-chave no início."
+      - name: descricao
+        label: Meta description (SEO)
+        type: text
+        required: true
+        description: "Texto que aparece abaixo do título no Google. Até 155 caracteres."
+      - name: h1
+        label: Título da página (H1)
+        type: string
+        required: true
+      - name: intro
+        label: Introdução
+        type: text
+        description: "Parágrafo de destaque logo abaixo do título."
+      - name: body
+        label: Conteúdo
+        type: rich-text
+      - name: cta
+        label: Botão (CTA)
+        type: object
+        description: "Deixe em branco para usar o botão padrão (Configurações do site)."
+        fields:
+          - { name: texto, label: Texto do botão, type: string }
+          - { name: link, label: Link do botão, type: string }
+      - name: faq
+        label: Perguntas frequentes
+        type: object
+        list: { collapsible: true }
+        description: "Viram FAQ visível + schema FAQPage automaticamente. Respostas de 40 a 60 palavras."
+        fields:
+          - { name: pergunta, label: Pergunta, type: string, required: true }
+          - { name: resposta, label: Resposta, type: text, required: true }
+      - name: relacionadas
+        label: Veja também (links internos)
+        type: string
+        list: true
+        description: "Até 4 links de páginas ou posts para mostrar no fim. Ex.: /cashback/ ou /blog/o-que-e-cashback-em-apostas/. Link de página que não existe some sozinho."
+      - name: dataPublicacao
+        label: Data de publicação
+        type: date
+        required: true
+      - name: dataAtualizacao
+        label: Data da última atualização
+        type: date
+        required: true
+        description: "Atualize sempre que mudar o conteúdo. Vai para o schema e o sitemap."
+      - name: tipo
+        label: Tipo de página
+        type: select
+        default: pagina
+        options:
+          values:
+            - { value: pagina, label: Página comum }
+            - { value: sobre, label: 'Página Quem somos' }
+      - name: mostrarDadosEmpresa
+        label: Mostrar tabela com dados da empresa
+        type: boolean
+        default: false
+
+  # ───────────── Blog ─────────────
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: "{fields.slug}.md"
+    view:
+      fields: [h1, categoria, rascunho, dataPublicacao]
+      primary: h1
+      sort: [dataPublicacao]
+      default: { sort: dataPublicacao, order: desc }
+    fields:
+      - name: h1
+        label: Título do post (H1)
+        type: string
+        required: true
+      - name: slug
+        label: Endereço (slug)
+        type: string
+        required: true
+        description: "Só letras minúsculas, números e hífen. Ex.: o-que-e-cashback vira bigodao.fyi/blog/o-que-e-cashback/. Não mude depois de publicado."
+      - name: rascunho
+        label: Rascunho (não publicar)
+        type: boolean
+        default: true
+        description: "Marcado = o post NÃO vai ao ar. Desmarque para publicar."
+      - name: titulo
+        label: Title (SEO)
+        type: string
+        required: true
+        description: "Título que aparece no Google. Até 60 caracteres, com a palavra-chave no início."
+      - name: descricao
+        label: Meta description (SEO)
+        type: text
+        required: true
+        description: "Texto que aparece abaixo do título no Google. Até 155 caracteres."
+      - name: resumo
+        label: Resumo
+        type: text
+        required: true
+        description: "Aparece embaixo do título do post e no cartão da lista do blog. 1 ou 2 frases."
+      - name: categoria
+        label: Categoria
+        type: select
+        default: Guias
+        options:
+          values: [Guias, Apostas esportivas, Cassino, Jogo responsável, Novidades]
+      - name: imagem
+        label: Imagem de capa
+        type: image
+        description: "Opcional. Também vira a imagem de compartilhamento (WhatsApp, redes)."
+      - name: imagemAlt
+        label: Descrição da imagem (alt)
+        type: string
+      - name: body
+        label: Conteúdo
+        type: rich-text
+        description: "Use títulos H2 para as seções e coloque links para as páginas do site (ex.: /cashback/)."
+      - name: cta
+        label: Botão (CTA)
+        type: object
+        description: "Deixe em branco para usar o botão padrão (Configurações do site)."
+        fields:
+          - { name: texto, label: Texto do botão, type: string }
+          - { name: link, label: Link do botão, type: string }
+      - name: faq
+        label: Perguntas frequentes
+        type: object
+        list: { collapsible: true }
+        description: "Viram FAQ visível + schema FAQPage automaticamente. Respostas de 40 a 60 palavras."
+        fields:
+          - { name: pergunta, label: Pergunta, type: string, required: true }
+          - { name: resposta, label: Resposta, type: text, required: true }
+      - name: relacionadas
+        label: Continue lendo (links internos)
+        type: string
+        list: true
+        description: "Até 4 links de páginas ou posts. Ex.: /cashback/ ou /blog/outro-post/."
+      - name: dataPublicacao
+        label: Data de publicação
+        type: date
+        required: true
+      - name: dataAtualizacao
+        label: Data da última atualização
+        type: date
+        required: true
+
+  # ───────────── Home ─────────────
+  - name: home
+    label: Home
+    type: file
+    path: src/data/home.json
+    fields:
+      - name: seo
+        label: SEO
+        type: object
+        fields:
+          - { name: titulo, label: Title, type: string, description: "Até 60 caracteres." }
+          - { name: descricao, label: Meta description, type: text, description: "Até 155 caracteres." }
+          - { name: dataPublicacao, label: Data de publicação, type: date }
+          - { name: dataAtualizacao, label: Data da última atualização, type: date }
+      - name: hero
+        label: Topo (hero)
+        type: object
+        fields:
+          - { name: titulo, label: Título (H1), type: string }
+          - { name: subtitulo, label: Subtítulo (opcional), type: text }
+      - name: ctas
+        label: Botões (CTAs)
+        type: object
+        fields:
+          - name: hero
+            label: Botão do topo
+            type: object
+            fields:
+              - { name: texto, label: Texto, type: string }
+              - { name: link, label: Link, type: string }
+          - name: ofertas
+            label: Botão da seção Cashback 50%
+            type: object
+            fields:
+              - { name: texto, label: Texto, type: string }
+              - { name: link, label: Link, type: string }
+          - name: comoComecar
+            label: Botão da seção Cadastro em 4 passos
+            type: object
+            fields:
+              - { name: texto, label: Texto, type: string }
+              - { name: link, label: Link, type: string }
+      - name: marca
+        label: 'Seção "Prazer, Bigodão"'
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: paragrafos, label: Parágrafos, type: text, list: true }
+      - name: comoFunciona
+        label: 'Coluna "Como funciona"'
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - name: passos
+            label: Passos
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: string }
+              - { name: link, label: "Link (opcional, ex.: /pix/)", type: string }
+          - { name: nota, label: Nota final, type: text }
+      - name: modalidades
+        label: 'Seção "Cardápio de jogos"'
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introdução, type: text }
+          - name: itens
+            label: Cartões
+            type: object
+            list: { collapsible: true }
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: link, label: "Link do cartão (ex.: /cassino/)", type: string }
+      - name: quemSomos
+        label: 'Seção "Quem somos" (fundo branco)'
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: titulo, label: Título (parte preta), type: string }
+          - { name: tituloDestaque, label: Título (parte verde), type: string }
+          - { name: intro, label: Introdução, type: text }
+          - { name: imagem, label: Imagem, type: image }
+          - { name: imagemAlt, label: Descrição da imagem (alt), type: string }
+          - { name: paragrafos, label: Parágrafos, type: text, list: true }
+          - name: pilares
+            label: Pilares
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+          - { name: linkTexto, label: Texto do link para a página Quem somos, type: string }
+      - name: ofertas
+        label: 'Seção "Cashback e promoções"'
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: pre, label: Texto acima do número, type: string }
+          - { name: valor, label: Número grande, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: promocoesRotulo, label: Rótulo das promoções, type: string }
+          - name: promocoes
+            label: Promoções
+            type: object
+            list: { collapsible: true }
+            fields:
+              - { name: nome, label: Nome, type: string }
+              - { name: valor, label: Valor, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: link, label: "Link (opcional, ex.: /aviator/)", type: string }
+          - { name: nota, label: Nota final, type: text }
+      - name: comoComecar
+        label: 'Seção "Cadastro em 4 passos"'
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: subtitulo, label: Subtítulo (Pix), type: string }
+          - { name: textoPix, label: Texto do Pix, type: text }
+          - name: passos
+            label: Passos
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: string }
+      - name: jogoResponsavel
+        label: 'Seção "Jogo responsável"'
+        type: object
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: paragrafos, label: Parágrafos, type: text, list: true }
+          - { name: imagem, label: Imagem, type: image }
+          - { name: imagemAlt, label: Descrição da imagem (alt), type: string }
+      - { name: faqRotulo, label: Rótulo do FAQ, type: string }
+      - { name: faqTitulo, label: Título do FAQ, type: string }
+      - name: faq
+        label: Perguntas frequentes
+        type: object
+        list: { collapsible: true }
+        description: "Viram FAQ visível + schema FAQPage automaticamente."
+        fields:
+          - { name: pergunta, label: Pergunta, type: string, required: true }
+          - { name: resposta, label: Resposta, type: text, required: true }
+
+  # ───────────── Configurações gerais ─────────────
+  - name: site
+    label: Configurações do site
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: empresa
+        label: Dados da empresa
+        type: object
+        description: "Aparecem no rodapé, na página Quem somos e no schema. Campo vazio = não aparece em lugar nenhum."
+        fields:
+          - { name: razaoSocial, label: Razão social, type: string }
+          - { name: cnpj, label: CNPJ, type: string }
+          - { name: portaria, label: Nº da Portaria SPA/MF, type: string }
+          - { name: dataPortaria, label: Data da portaria, type: string, description: "Ex.: 10 de março de 2025" }
+          - { name: endereco, label: Endereço, type: string }
+      - name: atendimento
+        label: Atendimento
+        type: object
+        fields:
+          - { name: email, label: E-mail de suporte, type: string }
+          - { name: horario, label: Horário de atendimento, type: string }
+          - { name: outrosCanais, label: Outros canais, type: string }
+      - name: ctaPadrao
+        label: Botão padrão das páginas
+        type: object
+        fields:
+          - { name: texto, label: Texto, type: string }
+          - { name: link, label: Link, type: string }
+      - name: menu
+        label: Menu do topo
+        type: object
+        list: true
+        description: "Links para páginas que ainda não existem (ou estão em rascunho) ficam escondidos automaticamente."
+        fields:
+          - { name: texto, label: Texto, type: string }
+          - { name: link, label: Link, type: string }
+      - name: rodape
+        label: Colunas do rodapé
+        type: object
+        list: { collapsible: true }
+        fields:
+          - { name: titulo, label: Título da coluna, type: string }
+          - name: links
+            label: Links
+            type: object
+            list: true
+            fields:
+              - { name: texto, label: Texto, type: string }
+              - { name: link, label: Link, type: string }
+      - name: redesSociais
+        label: Perfis oficiais (URLs)
+        type: string
+        list: true
+        description: "Instagram, X, Reclame Aqui etc. Entram no schema (sameAs)."
+      - name: nome
+        label: Nome da marca
+        type: string
+      - name: nomesAlternativos
+        label: Variações do nome
+        type: string
+        list: true
+      - name: descricao
+        label: Descrição da marca (schema)
+        type: text
+      - name: url
+        label: Domínio do site
+        type: string
+        readonly: true

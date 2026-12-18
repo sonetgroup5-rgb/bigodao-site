@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { postsPublicados, dataBR, dataISO } from '../../lib/site';
+
+const posts = await postsPublicados();
+const ultima = posts.map((p) => dataISO(p.data.dataAtualizacao)).sort().at(-1) ?? '2026-12-18';
+const primeira = posts.map((p) => dataISO(p.data.dataPublicacao)).sort()[0] ?? ultima;
+---
+<Base
+  titulo={`Blog do ${site.nome}: guias de apostas, cassino e cashback`}
+  descricao={`Guias do ${site.nome} sobre apostas esportivas, cassino online, cashback, Pix e jogo responsável, explicados de um jeito simples e direto.`}
+  caminho="/blog/"
+  tipo="CollectionPage"
+  dataPublicacao={primeira}
+  dataAtualizacao={ultima}
+  breadcrumb={[{ nome: site.nome, caminho: '/' }, { nome: 'Blog', caminho: '/blog/' }]}
+>
+  <main class="conteudo conteudo-largo">
+    <nav class="breadcrumb" aria-label="Você está em">
+      <a href="/">{site.nome}</a> <span aria-hidden="true">›</span> <span>Blog</span>
+    </nav>
+    <div class="prosa">
+      <h1>Blog do {site.nome}</h1>
+      <p class="lead">Guias curtos para apostar e jogar com mais informação: mercados, cashback, Pix e como manter o jogo como diversão.</p>
+    </div>
+    <div class="blog-lista">
+      {posts.map((p) => (
+        <article class="post-cartao">
+          <span class="post-meta"><span class="categoria">{p.data.categoria}</span> · <time datetime={dataISO(p.data.dataPublicacao)}>{dataBR(p.data.dataPublicacao)}</time></span>
+          <h2><a href={`/blog/${p.data.slug}/`}>{p.data.h1}</a></h2>
+          <p>{p.data.resumo}</p>
+        </article>
+      ))}
+    </div>
+  </main>
+</Base>

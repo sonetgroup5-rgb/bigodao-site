@@ -1,0 +1,21 @@
+---
+import { resolverRelacionadas } from '../lib/site';
+interface Props { links: string[]; atual: string; titulo?: string }
+const { links, atual, titulo = 'Veja também' } = Astro.props;
+const itens = await resolverRelacionadas(links, atual);
+---
+{itens.length > 0 && (
+  <section class="relacionadas" aria-labelledby="relacionadas-titulo">
+    <h2 id="relacionadas-titulo" class="rotulo">{titulo}</h2>
+    <div class="cartoes cartoes-pequenos">
+      {itens.map((r) => (
+        <article class="cartao">
+          <span class="num">{r.tipo}</span>
+          <h3><a href={r.link} class="cartao-link">{r.titulo}</a></h3>
+          <p>{r.texto}</p>
+          <span class="cartao-mais" aria-hidden="true">Ler →</span>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

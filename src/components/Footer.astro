@@ -1,0 +1,34 @@
+---
+import site from '../data/site.json';
+import { filtrarLinks, temValor, LOGO } from '../lib/site';
+const colunas = (await Promise.all(site.rodape.map(async (c) => ({ ...c, links: await filtrarLinks(c.links) }))))
+  .filter((c) => c.links.length > 0);
+const e = site.empresa;
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  {colunas.length > 0 && (
+    <div class="rodape-colunas">
+      {colunas.map((c) => (
+        <div>
+          <p class="rodape-titulo">{c.titulo}</p>
+          <ul>{c.links.map((l) => <li><a href={l.link}>{l.texto}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  )}
+  <div class="rodape-legal">
+    <img src={LOGO} alt={site.nome} width="496" height="222" loading="lazy" decoding="async" class="rodape-logo">
+    {temValor(e.razaoSocial) && (
+      <p>
+        {site.nome} é uma marca de {e.razaoSocial}{temValor(e.cnpj) && `, CNPJ ${e.cnpj}`}{temValor(e.endereco) && `, ${e.endereco}`}.
+        {temValor(e.portaria) && ` Autorizada pela Secretaria de Prêmios e Apostas do Ministério da Fazenda — Portaria SPA/MF nº ${e.portaria}.`}
+      </p>
+    )}
+    <div class="rodape-18">
+      <span class="selo-18">18+</span>
+      <span>Proibido para menores de 18 anos. Jogue com responsabilidade — apostas envolvem risco financeiro e não são fonte de renda.</span>
+    </div>
+    <p>© {ano} {site.nome}.</p>
+  </div>
+</footer>

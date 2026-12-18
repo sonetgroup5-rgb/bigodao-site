@@ -1,0 +1,116 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '../styles/global.css';
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, WEBSITE_ID, ORG_ID, LOGO, abs, dataISO, organizationSchema } from '../lib/site';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;              // ex.: "/" ou "/quem-somos/"
+  tipo?: 'WebPage' | 'AboutPage' | 'CollectionPage' | 'BlogPosting';
+  dataPublicacao: Date | string;
+  dataAtualizacao: Date | string;
+  breadcrumb?: { nome: string; caminho: string }[];
+  faq?: { pergunta: string; resposta: string }[];
+  imagem?: string;
+  manchete?: string;            // H1 do post (BlogPosting)
+  noindex?: boolean;
+  headerNaPagina?: boolean;     // a home coloca o topo dentro do hero
+}
+const {
+  titulo, descricao, caminho, tipo = 'WebPage', dataPublicacao, dataAtualizacao,
+  breadcrumb, faq = [], imagem = '/assets/og-image.jpg', manchete, noindex = false, headerNaPagina = false,
+} = Astro.props;
+const url = abs(caminho);
+const pageId = `${url}#webpage`;
+const ehPost = tipo === 'BlogPosting';
+const imagemAbs = /^https?:/.test(imagem) ? imagem : abs(imagem);
+
+const pagina: Record<string, unknown> = {
+  '@type': ehPost ? 'WebPage' : tipo, '@id': pageId, url, name: titulo, description: descricao, inLanguage: 'pt-BR',
+  isPartOf: { '@id': WEBSITE_ID }, about: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
+  ...(tipo === 'AboutPage' ? { mainEntity: { '@id': ORG_ID } } : {}),
+  primaryImageOfPage: { '@type': 'ImageObject', url: imagemAbs },
+  datePublished: dataISO(dataPublicacao), dateModified: dataISO(dataAtualizacao),
+  ...(breadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+};
+const graph: Record<string, unknown>[] = [
+  organizationSchema(),
+  {
+    '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE_URL}/`, name: site.nome,
+    alternateName: site.nomesAlternativos, inLanguage: 'pt-BR', publisher: { '@id': ORG_ID },
+  },
+  pagina,
+];
+if (ehPost) {
+  graph.push({
+    '@type': 'BlogPosting', '@id': `${url}#artigo`, headline: manchete ?? titulo, description: descricao,
+    image: imagemAbs, inLanguage: 'pt-BR', mainEntityOfPage: { '@id': pageId },
+    datePublished: dataISO(dataPublicacao), dateModified: dataISO(dataAtualizacao),
+    author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID },
+  });
+}
+if (breadcrumb) {
+  graph.push({
+    '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
+    itemListElement: breadcrumb.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.nome, item: abs(b.caminho) })),
+  });
+}
+if (faq.length) {
+  graph.push({
+    '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': pageId }, inLanguage: 'pt-BR',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
+  });
+}
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="description" content={descricao}>
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
+  <link rel="canonical" href={url}>
+  <link rel="alternate" hreflang="pt-BR" href={url}>
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content={ehPost ? 'article' : 'website'}>
+  <meta property="og:site_name" content={site.nome}>
+  <meta property="og:title" content={titulo}>
+  <meta property="og:description" content={descricao}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={imagemAbs}>
+  {imagem === '/assets/og-image.jpg' && <meta property="og:image:width" content="1200">}
+  {imagem === '/assets/og-image.jpg' && <meta property="og:image:height" content="630">}
+  <meta property="og:image:alt" content={titulo}>
+  {ehPost && <meta property="article:published_time" content={dataISO(dataPublicacao)}>}
+  {ehPost && <meta property="article:modified_time" content={dataISO(dataAtualizacao)}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={titulo}>
+  <meta name="twitter:description" content={descricao}>
+  <meta name="twitter:image" content={imagemAbs}>
+  <link rel="preload" as="image" href={LOGO}>
+  <script type="application/ld+json" set:html={schema} />
+</head>
+<body>
+  <div class="pagina-fundo">
+    {!headerNaPagina && <Header />}
+    <slot />
+    <Footer />
+  </div>
+  <!-- Cloudflare Web Analytics (mesmo token do site antigo) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c1ae8f230a0042c7aab78675461944cc"}'></script>
+</body>
+</html>

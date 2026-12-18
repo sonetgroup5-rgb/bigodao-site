@@ -1,0 +1,129 @@
+{
+  "seo": {
+    "titulo": "Bigodão Bet: Casa de Apostas com Cashback de até 50%",
+    "descricao": "Bigodão Bet: apostas esportivas, e-sports, cassino online e ao vivo. Cashback de até 50% e saque via Pix direto do celular. 18+",
+    "dataPublicacao": "2026-12-01",
+    "dataAtualizacao": "2026-12-18"
+  },
+  "hero": {
+    "titulo": "Jogar no Bigodão Bet",
+    "subtitulo": ""
+  },
+  "ctas": {
+    "hero": { "texto": "Começar agora", "link": "https://bigodao.net/casino/desktop" },
+    "ofertas": { "texto": "Começar agora", "link": "https://bigodao.net/casino/desktop" },
+    "comoComecar": { "texto": "Começar agora", "link": "https://bigodao.net/casino/desktop" }
+  },
+  "marca": {
+    "rotulo": "Prazer, Bigodão",
+    "titulo": "O jeito brasileiro de apostar, com bigode e tudo.",
+    "paragrafos": [
+      "O Bigodão Bet é uma casa de apostas com a cara do Brasil: descontraída, direta e generosa. Aqui você palpita no futebol, joga no cassino e ainda recebe parte do valor de volta.",
+      "Sem letra miúda e sem enrolação: as regras de cada promoção ficam à vista, o pagamento é via Pix e o cadastro fica pronto em minutos. Aposta do jeito que conversa de bar deveria ser, simples e honesta."
+    ]
+  },
+  "comoFunciona": {
+    "rotulo": "Como funciona",
+    "passos": [
+      { "titulo": "Entre para a turma", "texto": "Cadastro rapidinho, pelo próprio celular.", "link": "/como-criar-conta/" },
+      { "titulo": "Mande um Pix", "texto": "O saldo cai na conta em instantes.", "link": "/pix/" },
+      { "titulo": "Bote seu palpite", "texto": "Esporte, e-sports, slots ou mesas ao vivo.", "link": "" },
+      { "titulo": "Ganhe de volta", "texto": "Até 50% do que você joga retorna como cashback.", "link": "/cashback/" }
+    ],
+    "nota": "Tudo no navegador, sem aplicativo para baixar. Só para maiores de 18 anos."
+  },
+  "modalidades": {
+    "rotulo": "Cardápio de jogos",
+    "titulo": "Onde apostar no Bigodão Bet",
+    "intro": "No Bigodão Bet, uma conta só abre quatro mundos. Você passa do jogo do seu time para uma partida de CS2, um slot ou uma roleta ao vivo sem trocar de site e sem novo depósito.",
+    "itens": [
+      {
+        "titulo": "Apostas esportivas",
+        "texto": "Brasileirão, Copa do Brasil, ligas europeias, NBA e UFC. Aposte no placar, nos gols ou nos cartões, antes ou durante a partida.",
+        "link": "/apostas-esportivas/"
+      },
+      {
+        "titulo": "E-sports",
+        "texto": "Torneios de CS2, League of Legends, Valorant e Dota 2, com mercados por mapa, por série e para o campeão.",
+        "link": "/e-sports/"
+      },
+      {
+        "titulo": "Cassino online",
+        "texto": "Fortune Rabbit, Spaceman, Aviator e centenas de outros slots e crash games. Slots e Aviator ainda contam com 25% de cashback.",
+        "link": "/cassino/"
+      },
+      {
+        "titulo": "Cassino ao vivo",
+        "texto": "Roleta brasileira, blackjack e game shows com apresentadores reais, transmitidos ao vivo direto para a tela do seu celular.",
+        "link": "/cassino-ao-vivo/"
+      }
+    ]
+  },
+  "quemSomos": {
+    "rotulo": "Quem somos",
+    "titulo": "A história do",
+    "tituloDestaque": "Bigodão Bet",
+    "intro": "Todo mundo conhece um Bigodão: aquele amigo animado, que entende de futebol e sempre divide o que ganha. Foi dele que nasceu a nossa marca.",
+    "imagem": "/assets/quem-somos.webp",
+    "imagemAlt": "Mascote Bigodão, de chapéu e bigode, ao lado de outros personagens do cassino",
+    "paragrafos": [
+      "O Bigodão Bet é uma plataforma brasileira de apostas criada para quem quer se divertir sem complicação. Junta esporte, e-sports e cassino num lugar só, com pagamento em reais via Pix.",
+      "Nosso jeito de retribuir é o cashback: uma parte do que você aposta volta como saldo, para a diversão durar mais.",
+      "E como bom amigo, o Bigodão também sabe a hora de parar. Por isso a conta traz ferramentas para limitar gastos e tempo de jogo."
+    ],
+    "pilares": [
+      { "titulo": "Conta blindada", "texto": "Verificação de identidade e proteção dos seus dados pessoais." },
+      { "titulo": "Pix de ida e volta", "texto": "Depósito na hora e saque para a conta do seu CPF." },
+      { "titulo": "Feito para o celular", "texto": "Telas leves e rápidas, pensadas para jogar de qualquer lugar." },
+      { "titulo": "Atendimento humano", "texto": "Pessoas reais respondendo pelo chat, todos os dias." }
+    ],
+    "linkTexto": "Conheça a história do Bigodão →"
+  },
+  "ofertas": {
+    "rotulo": "O bigode generoso",
+    "pre": "Cashback de até",
+    "valor": "50%",
+    "texto": "No Bigodão Bet, parte do que você joga volta como saldo para a próxima aposta.",
+    "promocoesRotulo": "Promoções",
+    "promocoes": [
+      { "nome": "Giros extras", "valor": "+4.000", "texto": "Todo dia, mais de 4.000 giros extras esperando para serem resgatados.", "link": "/giros-extras/" },
+      { "nome": "Aviator", "valor": "25%", "texto": "Um quarto do valor jogado no Aviator volta em cashback.", "link": "/aviator/" },
+      { "nome": "Slots", "valor": "25%", "texto": "Cashback de 25% para girar nos slots com mais tranquilidade.", "link": "/cassino/" }
+    ],
+    "nota": "Promoções sujeitas aos termos de uso do site. Proibido para menores de 18 anos."
+  },
+  "comoComecar": {
+    "rotulo": "Bora começar",
+    "titulo": "Cadastro no Bigodão Bet em 4 passos",
+    "texto": "Não precisa instalar nada: o Bigodão Bet roda no navegador do celular. Em poucos minutos a conta está aberta e pronta para receber o primeiro Pix.",
+    "subtitulo": "Dinheiro entra e sai pelo Pix",
+    "textoPix": "Para depositar, gere o código e pague no app do banco. Para sacar, escolha o valor e o dinheiro segue para a conta ligada ao seu CPF. As apostas começam em R$ 1.",
+    "passos": [
+      { "titulo": "Toque em Começar agora", "texto": "A página de cadastro do Bigodão Bet abre na hora." },
+      { "titulo": "Conte quem é você", "texto": "CPF, e-mail, celular e senha. Só para maiores de 18 anos." },
+      { "titulo": "Faça o primeiro Pix", "texto": "Copie o código, cole no banco e confirme." },
+      { "titulo": "Escolha sua diversão", "texto": "Esportes, e-sports, cassino online ou mesas ao vivo." }
+    ]
+  },
+  "jogoResponsavel": {
+    "rotulo": "Jogo responsável",
+    "titulo": "Diversão com limite no Bigodão Bet",
+    "paragrafos": [
+      "Aposta é passatempo, não fonte de renda. Separe um valor para o lazer e respeite esse limite. No seu perfil do Bigodão Bet você define teto de depósito, tempo de sessão, pausas e autoexclusão.",
+      "Proibido para menores de 18 anos."
+    ],
+    "imagem": "/assets/jogo-responsavel.webp",
+    "imagemAlt": "Mascote Bigodão em um cenário de cassino, representando o jogo responsável"
+  },
+  "faqRotulo": "Tira-dúvidas",
+  "faqTitulo": "Perguntas sobre o Bigodão Bet",
+  "faq": [
+    { "pergunta": "O Bigodão Bet é uma casa de apostas?", "resposta": "Sim. O Bigodão Bet é uma casa de apostas online brasileira com esportes, e-sports, cassino online e cassino ao vivo, tudo com Pix." },
+    { "pergunta": "Quem é o Bigodão?", "resposta": "É o mascote da marca: um brasileiro animado, de chapéu e bigodão, que representa o jeito descontraído e generoso da plataforma." },
+    { "pergunta": "Que jogos tem no Bigodão Bet?", "resposta": "Apostas em futebol e outros esportes, e-sports, slots e crash games como Aviator e Spaceman, além de roleta e blackjack ao vivo." },
+    { "pergunta": "Como funciona o cashback?", "resposta": "Parte do valor apostado retorna como saldo: até 50% no geral e 25% no Aviator e nos slots. As regras completas estão na página de promoções." },
+    { "pergunta": "Como deposito e saco?", "resposta": "Tudo pelo Pix. O depósito é creditado em instantes e o saque vai para a conta bancária vinculada ao seu CPF." },
+    { "pergunta": "Qual o valor mínimo de aposta?", "resposta": "No Bigodão Bet dá para apostar a partir de R$ 1." },
+    { "pergunta": "Preciso baixar aplicativo?", "resposta": "Não. O Bigodão Bet abre direto no navegador, no celular ou no computador." }
+  ]
+}

@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Relacionadas from '../../components/Relacionadas.astro';
+import site from '../../data/site.json';
+import { postsPublicados, dataBR, dataISO } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+  return posts.map((p) => ({ params: { slug: p.data.slug }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const caminho = `/blog/${d.slug}/`;
+const cta = d.cta?.texto && d.cta?.link ? { texto: d.cta.texto, link: d.cta.link } : site.ctaPadrao;
+---
+<Base
+  titulo={d.titulo}
+  descricao={d.descricao}
+  caminho={caminho}
+  tipo="BlogPosting"
+  manchete={d.h1}
+  imagem={d.imagem}
+  dataPublicacao={d.dataPublicacao}
+  dataAtualizacao={d.dataAtualizacao}
+  breadcrumb={[{ nome: site.nome, caminho: '/' }, { nome: 'Blog', caminho: '/blog/' }, { nome: d.h1, caminho }]}
+  faq={d.faq}
+>
+  <main class="conteudo">
+    <nav class="breadcrumb" aria-label="Você está em">
+      <a href="/">{site.nome}</a> <span aria-hidden="true">›</span> <a href="/blog/">Blog</a> <span aria-hidden="true">›</span> <span>{d.categoria}</span>
+    </nav>
+    <article class="prosa">
+      <h1>{d.h1}</h1>
+      <p class="lead">{d.resumo}</p>
+      <p class="atualizado">
+        Publicado em <time datetime={dataISO(d.dataPublicacao)}>{dataBR(d.dataPublicacao)}</time>
+        {dataISO(d.dataAtualizacao) !== dataISO(d.dataPublicacao) && <> · atualizado em <time datetime={dataISO(d.dataAtualizacao)}>{dataBR(d.dataAtualizacao)}</time></>}
+      </p>
+      {d.imagem && <figure class="post-capa"><img src={d.imagem} alt={d.imagemAlt ?? ''} loading="eager" decoding="async"></figure>}
+      <Content />
+      <p><a class="btn btn-primary hv-1 botao-cta" href={cta.link}>{cta.texto}</a></p>
+    </article>
+    <Faq itens={d.faq} />
+    <Relacionadas links={d.relacionadas} atual={caminho} titulo="Continue lendo" />
+  </main>
+</Base>
